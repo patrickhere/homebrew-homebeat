@@ -1,0 +1,23 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # the checkout is the tap, so a pull request tests its own formula
+      - run: |
+          tap="$(brew --repo)/Library/Taps/patrickhere/homebrew-homebeat"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+      - run: brew install --formula patrickhere/homebeat/homebeat
+      - run: brew test patrickhere/homebeat/homebeat
+      - run: brew audit --strict patrickhere/homebeat/homebeat
+      - run: brew style patrickhere/homebeat
