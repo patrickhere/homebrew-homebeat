@@ -4,9 +4,9 @@ class Homebeat < Formula
   # the installer only: it downloads the newest signed agent, enrolls the
   # mac and starts the service, which then updates itself. brew keeps no
   # second copy of the agent
-  url "https://github.com/patrickhere/homebeat/archive/07eb50e7d5f98d1d938e940bad3eef5fe765a324.tar.gz"
-  version "0.2.4"
-  sha256 "a6d85cee4229982d236d1fae95046520f2a1cd539ad5297962a62793f95b5999"
+  url "https://github.com/patrickhere/homebeat/archive/b8bf7eb2b5eaf79fec58627ae1cfe5dff59581ec.tar.gz"
+  version "0.2.5"
+  sha256 "e51d6b0b0eac2004ba18539d529a08656bbb4b4abdf4f39023ab18f49362d97f"
   license "MIT"
 
   def install
